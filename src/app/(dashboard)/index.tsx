@@ -1,11 +1,19 @@
 import React from "react";
-import { Text, View } from "react-native";
+
+import CurrentUserBox from "@/components/CurrentUserBox";
+import Header from "@/components/Header";
+import IPAndCountry from "@/components/IPAndCountry";
+import ScreenWrapper from "@/components/ScreenWrapper";
 
 const Dashboard = () => {
   return (
-    <View>
-      <Text>Dashboard</Text>
-    </View>
+    <ScreenWrapper>
+      <Header />
+
+      <IPAndCountry />
+
+      <CurrentUserBox />
+    </ScreenWrapper>
   );
 };
 

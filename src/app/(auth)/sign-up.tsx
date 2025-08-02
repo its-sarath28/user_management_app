@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { AtIcon, LockIcon, UserIcon } from "phosphor-react-native";
+import { LockIcon, UserIcon } from "phosphor-react-native";
 import React, { useState } from "react";
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import { scale, verticalScale } from "react-native-size-matters";
@@ -13,7 +13,7 @@ import ScreenWrapper from "@/components/ScreenWrapper";
 const SignUp = () => {
   const [data, setData] = useState({
     fullName: "",
-    email: "",
+    username: "",
     password: "",
   });
 
@@ -44,10 +44,10 @@ const SignUp = () => {
           />
 
           <CustomInput
-            leftIcon={<AtIcon size={verticalScale(20)} />}
-            placeholder="Email"
-            value={data.email}
-            onChangeText={(value) => setData({ ...data, email: value })}
+            leftIcon={<UserIcon size={verticalScale(20)} />}
+            placeholder="Username"
+            value={data.username}
+            onChangeText={(value) => setData({ ...data, username: value })}
           />
 
           <CustomInput
