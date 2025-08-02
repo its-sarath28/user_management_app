@@ -107,7 +107,7 @@ const SignUp = () => {
             <ActivityIndicator size={"small"} color={colors.light.NEUTRAL100} />
           ) : (
             <CustomText color={colors.light.NEUTRAL100} size={14}>
-              Sign In
+              Sign Up
             </CustomText>
           )}
         </TouchableOpacity>

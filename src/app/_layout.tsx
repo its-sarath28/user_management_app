@@ -5,8 +5,13 @@ import { createAdminUser } from "@/service/auth.service";
 
 export default function RootLayout() {
   useEffect(() => {
-    createAdminUser();
+    initial();
   }, []);
+
+  const initial = async () => {
+    // await createMockUsers();
+    await createAdminUser();
+  };
 
   return <Stack screenOptions={{ headerShown: false }} />;
 }

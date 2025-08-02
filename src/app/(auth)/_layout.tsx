@@ -6,9 +6,9 @@ export default function AuthLayout() {
   const { user } = useCurrentUser();
 
   if (user && user?.isAdmin) {
-    <Redirect href={"/(dashboard)/admin"} />;
+    return <Redirect href={"/(dashboard)/admin"} />;
   } else if (user && !user?.isAdmin) {
-    <Redirect href={"/(dashboard)"} />;
+    return <Redirect href={"/(dashboard)"} />;
   }
 
   return (

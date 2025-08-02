@@ -13,20 +13,31 @@ const IPAndCountry = () => {
     ip: "",
     country: "",
   });
+  const [loadingIP, setLoadingIP] = useState(true);
+  const [loadingCountry, setLoadingCountry] = useState(true);
 
   useEffect(() => {
-    const fetchIPAndLocation = async () => {
-      try {
-        const ip = await getIPAddress();
-        const country = await getCountryByIP(ip);
-        setApiData({ ip, country });
-      } catch (error) {
-        console.error("Error fetching IP/Country:", error);
-      }
-    };
-
-    fetchIPAndLocation();
+    fetchIPAndCountry();
   }, []);
+
+  const fetchIPAndCountry = async () => {
+    try {
+      setLoadingIP(true);
+      setLoadingCountry(true);
+
+      const ip = await getIPAddress();
+      setApiData({ ...apiData, ip });
+      setLoadingIP(false);
+
+      const country = await getCountryByIP(ip);
+      setApiData({ ...apiData, country });
+      setLoadingCountry(false);
+    } catch (error) {
+      console.error("IP/Country Fetch Error:", error);
+      setLoadingIP(false);
+      setLoadingCountry(false);
+    }
+  };
 
   return (
     <View
@@ -54,8 +65,12 @@ const IPAndCountry = () => {
       <View style={{ flexDirection: "column", gap: spacingY._5 }}>
         <CustomText fontWeight={700}>User IP</CustomText>
         <CustomText size={12} color={colors.light.NEUTRAL500}>
-          {apiData.ip || (
-            <ActivityIndicator size={"small"} color={colors.light.NEUTRAL900} />
+          {loadingIP ? (
+            <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
+          ) : (
+            <CustomText size={12} color={colors.light.NEUTRAL500}>
+              {apiData.ip}
+            </CustomText>
           )}
         </CustomText>
       </View>
@@ -63,8 +78,12 @@ const IPAndCountry = () => {
       <View style={{ flexDirection: "column", gap: spacingY._5 }}>
         <CustomText fontWeight={700}>User Country</CustomText>
         <CustomText size={12} color={colors.light.NEUTRAL500}>
-          {apiData.country || (
-            <ActivityIndicator size={"small"} color={colors.light.NEUTRAL900} />
+          {loadingCountry ? (
+            <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
+          ) : (
+            <CustomText size={12} color={colors.light.NEUTRAL500}>
+              {apiData.country}
+            </CustomText>
           )}
         </CustomText>
       </View>

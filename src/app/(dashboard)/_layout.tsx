@@ -1,19 +1,12 @@
 import { Stack } from "expo-router";
 import React from "react";
-import { ActivityIndicator, View } from "react-native";
 
 import { useCurrentUser } from "@/hook/useCurrentUser";
 
 export default function DashboardLayout() {
   const { user, loading } = useCurrentUser();
 
-  if (loading) {
-    return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
-  }
+  if (loading) return null;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

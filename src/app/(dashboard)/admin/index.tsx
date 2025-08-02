@@ -1,28 +1,47 @@
 import { CaretRightIcon } from "phosphor-react-native";
 import React, { useState } from "react";
-import { FlatList, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { scale, verticalScale } from "react-native-size-matters";
 
 import CustomText from "@/components/CustomText";
 import Header from "@/components/Header";
 import IPAndCountry from "@/components/IPAndCountry";
 import ScreenWrapper from "@/components/ScreenWrapper";
-
 import UserCard from "@/components/UserCard";
-import { colors, radius, spacingX } from "@/constant/theme";
+
 import { getAllUsers } from "@/service/auth.service";
+
+import { colors, radius, spacingX } from "@/constant/theme";
 import { User } from "@/types";
 
 const AdminDashboard = () => {
   const [allUsers, setAllUsers] = useState<User[]>([]);
+  const [page, setPage] = useState<number>(1);
+  const [hasMore, setHasMore] = useState<boolean>(true);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [hasFetched, setHasFetched] = useState<boolean>(false);
+  const PAGE_SIZE: number = 10;
 
-  const getUsers = async () => {
+  const getUsers = async (nextPage: number = 1) => {
+    if (isLoading || !hasMore) return;
+
     setIsLoading(true);
-    const users = await getAllUsers(true);
-    setIsLoading(false);
+    setHasFetched(true);
 
-    setAllUsers(users);
+    const users = await getAllUsers(true, nextPage, PAGE_SIZE);
+
+    if (users.length < PAGE_SIZE) {
+      setHasMore(false);
+    }
+
+    setAllUsers((prev) => [...prev, ...users]);
+    setPage(nextPage);
+    setIsLoading(false);
   };
 
   return (
@@ -33,7 +52,7 @@ const AdminDashboard = () => {
 
       {allUsers.length === 0 && (
         <TouchableOpacity
-          onPress={getUsers}
+          onPress={() => getUsers(1)}
           style={{
             flexDirection: "row",
             alignItems: "center",
@@ -64,19 +83,35 @@ const AdminDashboard = () => {
         ItemSeparatorComponent={() => (
           <View style={{ marginVertical: verticalScale(10) }} />
         )}
-        ListEmptyComponent={() => (
-          <View
-            style={{
-              alignItems: "center",
-              justifyContent: "center",
-              marginTop: verticalScale(30),
-            }}
-          >
-            <CustomText size={12}>
-              {isLoading ? "Loading..." : "No users found."}
-            </CustomText>
-          </View>
-        )}
+        ListEmptyComponent={() => {
+          if (!hasFetched) return null;
+          return (
+            <View
+              style={{ alignItems: "center", marginTop: verticalScale(30) }}
+            >
+              <CustomText size={12}>
+                {isLoading ? "Loading..." : "No users found."}
+              </CustomText>
+            </View>
+          );
+        }}
+        ListFooterComponent={() =>
+          isLoading && hasFetched ? (
+            <View
+              style={{
+                alignItems: "center",
+                paddingVertical: verticalScale(10),
+              }}
+            >
+              <ActivityIndicator
+                size={"small"}
+                color={colors.light.NEUTRAL900}
+              />
+            </View>
+          ) : null
+        }
+        onEndReachedThreshold={0.5}
+        onEndReached={() => getUsers(page + 1)}
         contentContainerStyle={{
           marginHorizontal: scale(20),
           marginTop: verticalScale(20),

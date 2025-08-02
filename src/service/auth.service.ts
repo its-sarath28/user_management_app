@@ -66,20 +66,24 @@ export const logoutUser = async (): Promise<void> => {
   await AsyncStorage.removeItem(CURRENT_USER_KEY);
 };
 
-export const getAllUsers = async (isAdmin: boolean): Promise<User[]> => {
+export const getAllUsers = async (
+  isAdmin: boolean,
+  page = 1,
+  pageSize = 10
+): Promise<User[]> => {
   const usersJson = await AsyncStorage.getItem(USERS_KEY);
-
   const parsedUsers: User[] = usersJson ? JSON.parse(usersJson) : [];
 
-  if (isAdmin) {
-    const returnableUsers = parsedUsers?.filter(
-      (u) => u.username.toLocaleLowerCase() !== "admin"
-    );
+  let filteredUsers = isAdmin
+    ? parsedUsers.filter((u) => u.username.toLowerCase() !== "admin")
+    : parsedUsers;
 
-    return returnableUsers.reverse();
-  }
+  filteredUsers = filteredUsers.reverse();
 
-  return parsedUsers.reverse();
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+
+  return filteredUsers.slice(start, end);
 };
 
 export const createAdminUser = async (): Promise<void> => {
@@ -97,4 +101,23 @@ export const createAdminUser = async (): Promise<void> => {
       isAdmin: true,
     });
   }
+};
+
+export const createMockUsers = async () => {
+  const users = await getAllUsers(false);
+
+  if (users.length > 0) return;
+
+  let mockUsers: User[] = [];
+
+  for (let i = 0; i <= 50; i++) {
+    mockUsers.push({
+      fullName: `Person-${i}`,
+      username: `person${i}`,
+      password: `person${i}`,
+      registeredOn: new Date(),
+    });
+  }
+
+  await AsyncStorage.setItem(USERS_KEY, JSON.stringify(mockUsers));
 };

@@ -1,30 +1,38 @@
+import { Redirect } from "expo-router";
+import { useEffect, useState } from "react";
+import { View } from "react-native";
+import Animated, { FadeInDown } from "react-native-reanimated";
+
+import CustomText from "@/components/CustomText";
+
 import { useCurrentUser } from "@/hook/useCurrentUser";
-import { router } from "expo-router";
-import { useEffect } from "react";
-import { Text, View } from "react-native";
 
 export default function Index() {
   const { user, loading } = useCurrentUser();
+  const [redirectTo, setRedirectTo] = useState<
+    "/(dashboard)/admin" | "/(dashboard)" | "/(auth)/sign-in" | null
+  >(null);
 
   useEffect(() => {
-    const timeoutAndRedirect = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      if (user) {
-        if (user.isAdmin) {
-          router.replace("/(dashboard)/admin");
-        } else {
-          router.replace("/(dashboard)");
-        }
-      } else {
-        router.replace("/(auth)/sign-in");
-      }
-    };
-
     if (!loading) {
-      timeoutAndRedirect();
+      const timer = setTimeout(() => {
+        if (user) {
+          if (user.isAdmin) {
+            setRedirectTo("/(dashboard)/admin");
+          } else {
+            setRedirectTo("/(dashboard)");
+          }
+        } else {
+          setRedirectTo("/(auth)/sign-in");
+        }
+      }, 2000);
+      return () => clearTimeout(timer);
     }
   }, [user, loading]);
+
+  if (redirectTo) {
+    return <Redirect href={redirectTo} />;
+  }
 
   return (
     <View
@@ -34,7 +42,21 @@ export default function Index() {
         alignItems: "center",
       }}
     >
-      <Text>Splash Screen</Text>
+      <Animated.View
+        entering={FadeInDown.duration(800).springify().damping(12)}
+      >
+        <CustomText size={20} fontWeight={800}>
+          User
+        </CustomText>
+      </Animated.View>
+
+      <Animated.View
+        entering={FadeInDown.duration(800).delay(800).springify().damping(12)}
+      >
+        <CustomText size={20} fontWeight={800}>
+          Management
+        </CustomText>
+      </Animated.View>
     </View>
   );
 }
