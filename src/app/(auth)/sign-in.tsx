@@ -72,6 +72,7 @@ const SignIn = () => {
             placeholder="Username"
             value={data.username}
             onChangeText={(value) => setData({ ...data, username: value })}
+            inputProps={{ autoCapitalize: "none" }}
           />
 
           <CustomInput
