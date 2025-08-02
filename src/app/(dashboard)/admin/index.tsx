@@ -111,7 +111,11 @@ const AdminDashboard = () => {
           ) : null
         }
         onEndReachedThreshold={0.5}
-        onEndReached={() => getUsers(page + 1)}
+        onEndReached={() => {
+          if (hasFetched && allUsers.length > 0) {
+            getUsers(page + 1);
+          }
+        }}
         contentContainerStyle={{
           marginHorizontal: scale(20),
           marginTop: verticalScale(20),

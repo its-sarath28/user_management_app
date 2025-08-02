@@ -59,6 +59,7 @@ const SignUp = () => {
           alignItems: "center",
           paddingHorizontal: 20,
         }}
+        keyboardDismissMode="interactive"
       >
         <CustomText size={24}>Sign Up</CustomText>
 
@@ -81,6 +82,7 @@ const SignUp = () => {
             placeholder="Username"
             value={data.username}
             onChangeText={(value) => setData({ ...data, username: value })}
+            inputProps={{ autoCapitalize: "none" }}
           />
 
           <CustomInput

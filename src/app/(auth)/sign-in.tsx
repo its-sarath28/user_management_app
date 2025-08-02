@@ -56,6 +56,7 @@ const SignIn = () => {
           alignItems: "center",
           paddingHorizontal: 20,
         }}
+        keyboardDismissMode="interactive"
       >
         <CustomText size={24}>Sign In</CustomText>
 

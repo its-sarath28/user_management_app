@@ -15,6 +15,7 @@ export default function Index() {
 
   useEffect(() => {
     if (!loading) {
+      console.log({ user });
       const timer = setTimeout(() => {
         if (user) {
           if (user.isAdmin) {

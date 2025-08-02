@@ -26,11 +26,11 @@ const IPAndCountry = () => {
       setLoadingCountry(true);
 
       const ip = await getIPAddress();
-      setApiData({ ...apiData, ip });
+      setApiData((prev) => ({ ...prev, ip }));
       setLoadingIP(false);
 
       const country = await getCountryByIP(ip);
-      setApiData({ ...apiData, country });
+      setApiData((prev) => ({ ...prev, country }));
       setLoadingCountry(false);
     } catch (error) {
       console.error("IP/Country Fetch Error:", error);
@@ -64,28 +64,24 @@ const IPAndCountry = () => {
     >
       <View style={{ flexDirection: "column", gap: spacingY._5 }}>
         <CustomText fontWeight={700}>User IP</CustomText>
-        <CustomText size={12} color={colors.light.NEUTRAL500}>
-          {loadingIP ? (
-            <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
-          ) : (
-            <CustomText size={12} color={colors.light.NEUTRAL500}>
-              {apiData.ip}
-            </CustomText>
-          )}
-        </CustomText>
+        {loadingIP ? (
+          <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
+        ) : (
+          <CustomText size={12} color={colors.light.NEUTRAL500}>
+            {apiData.ip}
+          </CustomText>
+        )}
       </View>
 
       <View style={{ flexDirection: "column", gap: spacingY._5 }}>
         <CustomText fontWeight={700}>User Country</CustomText>
-        <CustomText size={12} color={colors.light.NEUTRAL500}>
-          {loadingCountry ? (
-            <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
-          ) : (
-            <CustomText size={12} color={colors.light.NEUTRAL500}>
-              {apiData.country}
-            </CustomText>
-          )}
-        </CustomText>
+        {loadingCountry ? (
+          <ActivityIndicator size="small" color={colors.light.NEUTRAL900} />
+        ) : (
+          <CustomText size={12} color={colors.light.NEUTRAL500}>
+            {apiData.country}
+          </CustomText>
+        )}
       </View>
     </View>
   );

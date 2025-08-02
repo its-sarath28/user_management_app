@@ -35,7 +35,11 @@ const CustomInput = ({
       <TextInput
         placeholder={placeholder}
         placeholderTextColor={colors.light.NEUTRAL500}
-        style={{ flex: 1 }}
+        style={{
+          flex: 1,
+          fontSize: 16,
+          color: colors.light.NEUTRAL900,
+        }}
         onChangeText={onChangeText}
         value={value}
         secureTextEntry={secureTextEntry}
