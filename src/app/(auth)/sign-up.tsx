@@ -1,5 +1,9 @@
 import { router } from "expo-router";
-import { LockIcon, UserIcon } from "phosphor-react-native";
+import {
+  IdentificationCardIcon,
+  LockIcon,
+  UserIcon,
+} from "phosphor-react-native";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
@@ -66,7 +70,7 @@ const SignUp = () => {
           }}
         >
           <CustomInput
-            leftIcon={<UserIcon size={verticalScale(20)} />}
+            leftIcon={<IdentificationCardIcon size={verticalScale(22)} />}
             placeholder="Full name"
             value={data.fullName}
             onChangeText={(value) => setData({ ...data, fullName: value })}

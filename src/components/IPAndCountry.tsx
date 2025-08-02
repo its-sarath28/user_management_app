@@ -31,7 +31,8 @@ const IPAndCountry = () => {
   return (
     <View
       style={{
-        marginTop: verticalScale(50),
+        marginTop: verticalScale(20),
+        marginBottom: verticalScale(15),
         marginHorizontal: scale(20),
         flexDirection: "row",
         alignItems: "center",

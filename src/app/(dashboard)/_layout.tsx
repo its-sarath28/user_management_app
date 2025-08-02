@@ -21,10 +21,6 @@ export default function DashboardLayout() {
 
       <Stack.Protected guard={user?.isAdmin || false}>
         <Stack.Screen name="admin/index" options={{ animation: "fade" }} />
-        <Stack.Screen
-          name="admin/users/index"
-          options={{ animation: "slide_from_right" }}
-        />
       </Stack.Protected>
     </Stack>
   );
