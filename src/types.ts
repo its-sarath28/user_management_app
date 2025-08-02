@@ -16,3 +16,11 @@ export type CustomTextProps = {
   ellipsizeMode?: "head" | "middle" | "tail" | "clip";
   numberOfLines?: number;
 };
+
+export interface User {
+  fullName: string;
+  username: string;
+  password: string;
+  registeredOn: Date;
+  isAdmin?: boolean;
+}

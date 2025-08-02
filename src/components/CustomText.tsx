@@ -1,7 +1,9 @@
-import { colors } from "@/constant/theme";
-import { CustomTextProps } from "@/types";
 import { Text, TextStyle } from "react-native";
 import { verticalScale } from "react-native-size-matters";
+
+import { colors } from "@/constant/theme";
+
+import { CustomTextProps } from "@/types";
 
 const CustomText = ({
   size,

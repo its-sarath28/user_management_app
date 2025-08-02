@@ -1,14 +1,22 @@
 import { router } from "expo-router";
 import { LockIcon, UserIcon } from "phosphor-react-native";
 import React, { useState } from "react";
-import { ScrollView, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { scale, verticalScale } from "react-native-size-matters";
-
-import { colors, radius, spacingX, spacingY } from "@/constant/theme";
 
 import CustomInput from "@/components/CustomInput";
 import CustomText from "@/components/CustomText";
 import ScreenWrapper from "@/components/ScreenWrapper";
+
+import { signUpUser } from "@/service/auth.service";
+
+import { colors, radius, spacingX, spacingY } from "@/constant/theme";
 
 const SignUp = () => {
   const [data, setData] = useState({
@@ -16,6 +24,27 @@ const SignUp = () => {
     username: "",
     password: "",
   });
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleSignUp = async () => {
+    if (!data.fullName || !data.username || !data.password) {
+      Alert.alert("Error", "Fill up all fields");
+      return;
+    }
+
+    setIsLoading(true);
+
+    const res = await signUpUser(data);
+
+    setIsLoading(false);
+
+    if (!res.success) {
+      Alert.alert("Error", res.message);
+      return;
+    }
+
+    router.replace("/(dashboard)");
+  };
 
   return (
     <ScreenWrapper>
@@ -60,6 +89,8 @@ const SignUp = () => {
         </View>
 
         <TouchableOpacity
+          disabled={isLoading}
+          onPress={handleSignUp}
           style={{
             marginTop: verticalScale(20),
             backgroundColor: colors.light.NEUTRAL900,
@@ -68,9 +99,13 @@ const SignUp = () => {
             borderRadius: radius._3,
           }}
         >
-          <CustomText color={colors.light.NEUTRAL100} size={14}>
-            Sign Up
-          </CustomText>
+          {isLoading ? (
+            <ActivityIndicator size={"small"} color={colors.light.NEUTRAL100} />
+          ) : (
+            <CustomText color={colors.light.NEUTRAL100} size={14}>
+              Sign In
+            </CustomText>
+          )}
         </TouchableOpacity>
 
         <View

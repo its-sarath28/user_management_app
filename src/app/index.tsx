@@ -1,13 +1,30 @@
+import { useCurrentUser } from "@/hook/useCurrentUser";
 import { router } from "expo-router";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
+  const { user, loading } = useCurrentUser();
+
   useEffect(() => {
-    setTimeout(() => {
-      router.replace("/(auth)/sign-in");
-    }, 2000);
-  }, []);
+    const timeoutAndRedirect = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      if (user) {
+        if (user.isAdmin) {
+          router.replace("/(dashboard)/admin");
+        } else {
+          router.replace("/(dashboard)");
+        }
+      } else {
+        router.replace("/(auth)/sign-in");
+      }
+    };
+
+    if (!loading) {
+      timeoutAndRedirect();
+    }
+  }, [user, loading]);
 
   return (
     <View

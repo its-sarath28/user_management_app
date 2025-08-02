@@ -1,15 +1,16 @@
+import { router } from "expo-router";
+import { CaretRightIcon } from "phosphor-react-native";
 import React from "react";
+import { TouchableOpacity } from "react-native";
+import { scale, verticalScale } from "react-native-size-matters";
 
 import CurrentUserBox from "@/components/CurrentUserBox";
 import CustomText from "@/components/CustomText";
 import Header from "@/components/Header";
 import IPAndCountry from "@/components/IPAndCountry";
 import ScreenWrapper from "@/components/ScreenWrapper";
-import { colors, radius } from "@/constant/theme";
-import { router } from "expo-router";
-import { CaretRightIcon } from "phosphor-react-native";
-import { TouchableOpacity } from "react-native";
-import { scale, verticalScale } from "react-native-size-matters";
+
+import { colors, radius, spacingX } from "@/constant/theme";
 
 const AdminDashboard = () => {
   return (
@@ -31,10 +32,11 @@ const AdminDashboard = () => {
           paddingHorizontal: scale(15),
           paddingVertical: verticalScale(8),
           borderRadius: radius._6,
+          gap: spacingX._10,
         }}
       >
         <CustomText size={12} color={colors.light.NEUTRAL100}>
-          View all users{" "}
+          View all users
         </CustomText>
         <CaretRightIcon
           size={verticalScale(12)}

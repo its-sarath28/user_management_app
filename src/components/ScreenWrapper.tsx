@@ -1,8 +1,10 @@
-import { colors } from "@/constant/theme";
-import { ScreenWrapperProps } from "@/types";
 import React from "react";
 import { StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { colors } from "@/constant/theme";
+
+import { ScreenWrapperProps } from "@/types";
 
 const ScreenWrapper = ({ style, children }: ScreenWrapperProps) => {
   return (

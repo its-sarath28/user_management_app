@@ -1,10 +1,16 @@
-import { colors, radius, spacingY } from "@/constant/theme";
 import React from "react";
 import { View } from "react-native";
 import { scale, verticalScale } from "react-native-size-matters";
+
 import CustomText from "./CustomText";
 
+import { useCurrentUser } from "@/hook/useCurrentUser";
+
+import { colors, radius, spacingY } from "@/constant/theme";
+
 const CurrentUserBox = () => {
+  const { user } = useCurrentUser();
+
   return (
     <View
       style={{
@@ -20,12 +26,12 @@ const CurrentUserBox = () => {
     >
       <View style={{ gap: spacingY._3 }}>
         <CustomText fontWeight={700}>Full name</CustomText>
-        <CustomText size={14}>SARATH R S</CustomText>
+        <CustomText size={14}>{user?.fullName}</CustomText>
       </View>
 
       <View style={{ gap: spacingY._3 }}>
         <CustomText fontWeight={700}>Username</CustomText>
-        <CustomText size={14}>itssarath</CustomText>
+        <CustomText size={14}>{user?.username}</CustomText>
       </View>
     </View>
   );

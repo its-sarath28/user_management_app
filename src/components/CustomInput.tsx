@@ -1,6 +1,7 @@
-import { colors } from "@/constant/theme";
 import React from "react";
 import { TextInput, TextInputProps, View } from "react-native";
+
+import { colors } from "@/constant/theme";
 
 interface CustomInputProps {
   leftIcon?: React.ReactNode;
