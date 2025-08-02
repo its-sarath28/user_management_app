@@ -25,6 +25,7 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="usermanagement"/>
+        <data android:scheme="exp+user-management"/>
       </intent-filter>
     </activity>
   </application>
