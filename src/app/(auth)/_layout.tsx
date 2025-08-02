@@ -5,8 +5,6 @@ import React from "react";
 export default function AuthLayout() {
   const { user } = useCurrentUser();
 
-  console.log({ user });
-
   if (user && user?.isAdmin) {
     <Redirect href={"/(dashboard)/admin"} />;
   } else if (user && !user?.isAdmin) {

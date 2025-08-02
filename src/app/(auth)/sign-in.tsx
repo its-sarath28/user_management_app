@@ -26,6 +26,11 @@ const SignIn = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleSignIn = async () => {
+    if (!data.username || !data.password) {
+      Alert.alert("Error", "Fill up all fields");
+      return;
+    }
+
     setIsLoading(true);
 
     const res = await signInUser(data);
